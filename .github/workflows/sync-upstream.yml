@@ -28,6 +28,7 @@ jobs:
     steps:
       - env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_REPO: ${{ github.repository }} # gh without a checkout resolves the repo from this, not git
           BRANCH: ${{ github.event.repository.default_branch }}
           REASON: ${{ needs.sync.outputs.reason }}
         run: |
