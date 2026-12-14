@@ -1,7 +1,11 @@
 {
   "$schema": "https://schema.tauri.app/config/2",
   "productName": "WinDisplay",
+<<<<<<< HEAD
   "version": "0.3.25-fork.1",
+=======
+  "version": "0.3.22",
+>>>>>>> 9f324bfb8d1cba8bd455ca5b40a48b9649583871
   "identifier": "com.zpix1.windisplay",
   "build": {
     "beforeDevCommand": "npm run dev",
