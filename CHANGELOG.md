@@ -10,6 +10,12 @@ All notable changes to this project will be documented in this file.
 
 - Persist the per-monitor scale in the encoding Windows actually uses. `HKCU\Control Panel\Desktop\PerMonitorSettings\<monitor>\DpiValue` is a step offset from the display's recommended scale (0 = recommended, negative = steps below), not an absolute DPI. Writing `scale_percent * 96 / 100` (144 for 150%, 192 for 200%) put the value far out of range, and the next time Windows re-read it (monitor reconnect, input switch, wake, logon) it clamped to the display's maximum scale - 350% at 3840x2160 - with the mode falling back too (240Hz -> 60Hz). The value written is now the same recommended-relative step that is already sent in the `SET_DPI_SCALE` packet.
 
+## [0.3.22] - 2026-11-15
+
+- Add configurable global brightness shortcuts, with F14/F15 as defaults
+- Report shortcuts that Windows cannot register in Settings
+- Improve Settings dialog scrolling and layout
+
 ## [0.3.24-fork.1] - 2026-09-14
 
 - Fix startup crash (exit 101): remove updater plugin registration and capability, the fork ships no updater config/signing keys
