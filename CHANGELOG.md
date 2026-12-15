@@ -2,6 +2,10 @@
 
 All notable changes to this project will be documented in this file.
 
+## [0.3.25-fork.3] - 2026-12-15
+
+- Sync upstream PR #20 (zpix1/windisplay): configurable global brightness shortcuts with F14/F15 defaults, shortcuts Windows cannot register are reported in Settings, Settings dialog scrolling/layout improvements. Merged via upstream-sync PR #2; fork versioning kept (`0.3.25-fork.2` -> `0.3.25-fork.3`).
+
 ## [0.3.25-fork.2] - 2026-12-14
 
 - Display-change UI reveal no longer steals foreground. With `showUIOnMonitorChange` enabled, `WM_DISPLAYCHANGE` called the tray reveal path (`unminimize` + `show` + `set_focus`). When the mode switch was a game entering exclusive fullscreen, the activation loss made the game read D3D device-lost and minimize itself (apollo + Vanquish, measured 2026-12-14: fg flipped to WinDisplay ~2s after the switch to 1920x1080@60, game iconic at (-21333,-21333) refusing restore). Display-change reveals now reposition the parked window on-screen without activating it; tray clicks still focus as before.
