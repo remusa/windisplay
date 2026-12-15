@@ -31,6 +31,20 @@ fn autostart_label(enabled: bool) -> String {
 }
 
 pub(crate) fn reveal_main_window(app_handle: &tauri::AppHandle) -> bool {
+    reveal_main_window_inner(app_handle, true)
+}
+
+/// Reveal without taking foreground/activation. For display-change reveals:
+/// set_focus (or restore) during another app's exclusive-fullscreen mode
+/// switch steals activation, the fullscreen app reads it as device-lost and
+/// minimizes itself (measured on apollo with Vanquish, 2026-12-14).
+/// The parked window is already visible offscreen, so repositioning it
+/// on-screen is enough; clicking it later activates normally.
+pub(crate) fn reveal_main_window_no_activate(app_handle: &tauri::AppHandle) -> bool {
+    reveal_main_window_inner(app_handle, false)
+}
+
+fn reveal_main_window_inner(app_handle: &tauri::AppHandle, activate: bool) -> bool {
     if let Some(window) = app_handle.get_webview_window("main") {
         FOCUS_OUT_TOKEN.fetch_add(1, Ordering::SeqCst);
         let should_reposition = window
@@ -45,10 +59,14 @@ pub(crate) fn reveal_main_window(app_handle: &tauri::AppHandle) -> bool {
                 app_handle, &window,
             ));
         }
-        let _ = window.unminimize();
+        if activate {
+            let _ = window.unminimize();
+        }
         let _ = window.show();
         let _ = window.set_ignore_cursor_events(false);
-        let _ = window.set_focus();
+        if activate {
+            let _ = window.set_focus();
+        }
         MAIN_WINDOW_OPEN.store(true, Ordering::SeqCst);
         true
     } else {

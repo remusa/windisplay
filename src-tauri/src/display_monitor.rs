@@ -29,9 +29,12 @@ unsafe extern "system" fn window_proc(
                 if let Some(app) = guard.as_ref() {
                     crate::winDisplays::invalidate_display_metadata_caches();
                     let _ = app.emit("display-changed", ());
-                    // Optionally reveal UI if user enabled it in settings
+                    // Optionally reveal UI if user enabled it in settings.
+                    // No-activate variant: a mode switch is often another
+                    // app going exclusive fullscreen; stealing foreground
+                    // here makes that app device-lost and minimize.
                     if crate::settings::should_show_ui_on_monitor_change_handle(app) {
-                        crate::reveal_main_window(app);
+                        crate::reveal_main_window_no_activate(app);
                     }
                 }
             }
