@@ -2,6 +2,10 @@
 
 All notable changes to this project will be documented in this file.
 
+## [0.3.25-fork.2] - 2026-12-14
+
+- Display-change UI reveal no longer steals foreground. With `showUIOnMonitorChange` enabled, `WM_DISPLAYCHANGE` called the tray reveal path (`unminimize` + `show` + `set_focus`). When the mode switch was a game entering exclusive fullscreen, the activation loss made the game read D3D device-lost and minimize itself (apollo + Vanquish, measured 2026-12-14: fg flipped to WinDisplay ~2s after the switch to 1920x1080@60, game iconic at (-21333,-21333) refusing restore). Display-change reveals now reposition the parked window on-screen without activating it; tray clicks still focus as before.
+
 ## [0.3.25-fork.1] - 2026-09-18
 
 - Persist the per-monitor scale in the encoding Windows actually uses. `HKCU\Control Panel\Desktop\PerMonitorSettings\<monitor>\DpiValue` is a step offset from the display's recommended scale (0 = recommended, negative = steps below), not an absolute DPI. Writing `scale_percent * 96 / 100` (144 for 150%, 192 for 200%) put the value far out of range, and the next time Windows re-read it (monitor reconnect, input switch, wake, logon) it clamped to the display's maximum scale - 350% at 3840x2160 - with the mode falling back too (240Hz -> 60Hz). The value written is now the same recommended-relative step that is already sent in the `SET_DPI_SCALE` packet.
